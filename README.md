@@ -1,34 +1,62 @@
-# Voting-system
+# Voting System
 
-Members: Eemeli Koikkalainen, Niko Oinonen, Otso Thure
+## Prerequisites
 
-## Project overview
+- [Node.js](https://nodejs.org/) (v18 or later)
+- Any node package manager (I used bun here)
 
-Democratic participation depends on systems that citizens can trust. Traditional voting mechanisms share a common weakness: they rely on a central authority to count, report and safeguard votes. Voters must trust that authority, yet have little ability to independently verify outcomes. Fraud, tampering, and opaque auditing processes have eroded confidence in elections across many contexts
+## Getting Started
 
-## Blockchain concepts
+### 1. Installation
 
-Some concepts we wish to demonstrate with this project.
+Clone the repository and install the dependencies:
 
-#### Immutability
+```bash
+git clone <repository-url>
+cd Voting-system
+bun i
+```
 
-Once a vote is recorded as a transaction on the blockchain, it becomes part of a cryptographically linked chain of blocks
+### 2. Running a Local Node
 
-#### Decentralisation
+To deploy and interact with the contract,
+you first need to run a local Hardhat blockchain node:
 
-The voting logic will live entirely inside a smart contract deployed on the blockchain, not on a privately controlled application server. This means no single organisation can manipulate vote totals or selectively exclude voters after deployment.
+```bash
+bun hardhat node
+```
 
-#### Cryptographic Identity
+This will start a local Ethereum node
+and provide you with several test accounts and their private keys.
 
-Rather than usernames and passwords, voters authenticate using a blockchain wallet. Each wallet address is derived from an asymmetric key pair: the private key signs transactions, and the public address uniquely identifies the voter on-chain
+### 3. Deployment
 
-## Technical tools
+In a new terminal, deploy the `Voting` smart contract to the local Hardhat network.
+The deployment script uses the candidate names from `scripts/data/candidates.ts`.
 
-#### Web-app
+```bash
+bun hardhat run scripts/deploy.ts --network localhost
+```
 
-- Plain js, html and css
+After successful deployment, the contract's address will be saved in `deployed-address.json`.
 
-#### Blockchain
+### 4. Interacting with the Contract
 
-- Solidity for smart contract
-- Some blockchain testing framework. Options right now include hardhat
+#### Casting a Vote
+
+This currently uses a singular address to vote for a singular candidate
+(first in candidates.ts). So it will fail on subsequent votes.
+
+```bash
+bun hardhat run scripts/vote.ts --network localhost
+```
+
+#### Checking Vote Counts
+
+To see the current results of the election, run the `getVotes.ts` script:
+
+```bash
+bun hardhat run scripts/getVotes.ts --network localhost
+```
+
+This will fetch the vote counts for all candidates and print them to the console.
