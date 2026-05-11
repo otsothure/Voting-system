@@ -1,5 +1,7 @@
 # Voting System
 
+Read more about hardhat at the [HardHat Docs](https://hardhat.org/docs)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) (v18 or later)
