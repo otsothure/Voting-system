@@ -4,7 +4,7 @@ Read more about hardhat at the [HardHat Docs](https://hardhat.org/docs)
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or later)
+- [Node.js](https://nodejs.org/) (v22 or later)
 - Any node package manager (I used bun here)
 
 ## Getting Started
@@ -14,7 +14,7 @@ Read more about hardhat at the [HardHat Docs](https://hardhat.org/docs)
 Clone the repository and install the dependencies:
 
 ```bash
-git clone <repository-url>
+git clone git@github.com:otsothure/Voting-system.git
 cd Voting-system
 bun i
 ```
