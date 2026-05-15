@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS voters (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    voter_id VARCHAR(255) UNIQUE NOT NULL,
+    has_voted BOOLEAN DEFAULT FALSE, 
+    pass VARCHAR(255) DEFAULT ''
+);
+
+INSERT INTO voters (voter_id) VALUES
+    ('120394857621'),
+    ('837264019283'),
+    ('492817364052'),
+    ('761038294715'),
+    ('384920571836'),
+    ('947382610547'),
+    ('283916475820'),
+    ('651047293816'),
+    ('738264019453');
+
+INSERT INTO voters (voter_id, pass) VALUES
+    ('238377771970', 'aaaaaaaA8');

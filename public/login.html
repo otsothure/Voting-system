@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5" style="max-width: 500px;">
+        <h3 class="text-center mb-4">Voting system</h3>
+
+        <div id="menu-section">
+            <h4 class="text-center mb-4">Welcome to the e-voting system</h4>
+            <div class="text-center mb-3">
+                <p>Login, if you have created a password.</p>
+                <button id="login-route" class="btn btn-primary w-75">Log in</button>
+            </div>
+
+            <div class="text-center">
+                <p>Create password first, if this is your first time logging in.</p>
+                <button id="create-password-route" class="btn btn-primary w-75">Create password</button>
+            </div>
+        </div>
+
+
+        <!-- Create password -->
+        <div id="password-section" style="display:none;">
+            <div class="mb-3">
+                <label class="form-label">Voter ID</label>
+                <input type="text" id="create-voter_id" class="form-control" placeholder="Enter your Voter ID">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Create your password (Must be at least 8 characters long and contain at least one capital letter and a number.)</label>
+                <input type="text" id="new-password" class="form-control" placeholder="Enter your password">
+            </div>
+            <div class="mb-3">
+                <button id="create-password-btn" class="btn btn-primary w-50">Create password</button>
+            </div>
+            <div class="mb-3">
+                <button id="password-back" class="btn btn-secondary w-25">Back</button>
+            </div> 
+        </div>
+
+        <!-- Login -->
+        <div id="login-section" style="display:none;">
+            <div class="mb-3">
+                <label class="form-label">Voter ID</label>
+                <input type="text" id="login-voter_id" class="form-control" placeholder="Enter your Voter ID">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="text" id="password" class="form-control" placeholder="Enter your password">
+            </div>
+            <div class="mb-3">
+                <button id="login-btn" class="btn btn-primary w-50">Login</button>
+            </div>
+            <div class="mb-3">
+                <button id="login-back" class="btn btn-secondary w-25">Back</button>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="errorbox" class="alert alert-danger mt-3" style="display:none;"></div>
+        <div id="successbox" class="alert alert-success mt-3" style="display:none;"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+
+</html>
