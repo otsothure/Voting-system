@@ -67,9 +67,26 @@ This will fetch the vote counts for all candidates and print them to the console
 # Docker
 
 Install Docker (and possibly docker-compose)
-Run ```docker compose up -d --build´´´
-Login page can be accessed by http://localhost/login.html
-Local database can be viewed using phpMyAdmin sql-client running on http://localhost:8080
+Run 
+```bash
+docker compose up -d --build
+```
 
-If changes are made run ```docker compose down -v´´´
-and then ```run docker compose up -d --build´´´
+Login page can be accessed by 
+```bash
+http://localhost/login.html
+```
+Local database can be viewed using phpMyAdmin sql-client running on 
+```bash
+http://localhost:8080
+```
+
+If changes are made run 
+```bash
+docker compose down -v
+```
+
+and then run 
+```bash
+docker compose up -d --build
+```
