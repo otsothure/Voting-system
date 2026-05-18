@@ -27,7 +27,42 @@ document.getElementById('logout-btn').addEventListener('click', function () {
         });
 });
 
-//Canidate fetching from the blockchain here?
+// Fetch and display candidates
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const response = await fetch('/api/candidates');
+        if (!response.ok) {
+            if (response.status === 403) {
+                window.location.href = '/login.html';
+            }
+            const { error } = await response.json();
+            throw new Error(error || `HTTP error! status: ${response.status}`);
+        }
+
+        const candidates = await response.json();
+        const candidatesList = document.getElementById('candidates-list');
+        candidatesList.innerHTML = ''; // Clear current content
+
+        if (candidates.length === 0) {
+            candidatesList.innerHTML = '<p>No candidates available at the moment.</p>';
+            return;
+        }
+
+        candidates.forEach(candidate => {
+            const candidateElement = document.createElement('div');
+            candidateElement.className = 'list-group-item d-flex justify-content-between align-items-center';
+            candidateElement.innerHTML = `
+                <span>${candidate}</span>
+                <button class="btn btn-success btn-sm">Vote</button>
+            `;
+            candidatesList.appendChild(candidateElement);
+        });
+
+    } catch (error) {
+        console.error('Error fetching candidates:', error);
+        showError(error.message);
+    }
+});
 
 
 //Logout button

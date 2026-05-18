@@ -1,10 +1,25 @@
-require('dotenv').config();
+import 'dotenv/config';
+import path from 'path';
+import express from 'express';
+import mysql from 'mysql2/promise';
+import session from 'express-session';
+import { createPublicClient, http } from 'viem';
+import { hardhat } from 'viem/chains';
+import VotingContract from '../artifacts/contracts/Voting.sol/Voting.json' with { type: 'json' };
+import contractInfo from '../deployed-address.json' with { type: 'json' };
+import { isAuthenticated } from './middleware/auth.js';
+import {dirname} from 'node:path';
+import { fileURLToPath } from 'url';
 
-const path = require('path');
-const express = require('express');
-const mysql = require('mysql2/promise');
+const { address: contractAddress } = contractInfo;
 const app = express();
-const session = require('express-session');
+const abi = VotingContract.abi;
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+const client = createPublicClient({
+	chain: hardhat,
+	transport: http(process.env.HARDHAT_RPC_URL)
+});
 
 app.use(session({
     secret: process.env.SESSION,
@@ -29,6 +44,20 @@ app.get('/js/app.js', (req, res) => {
         return res.redirect('/login.html');
     }
     res.sendFile(path.join(__dirname, '../private/js/app.js'));
+});
+
+app.get('/api/candidates', isAuthenticated, async (_req, res) => {
+    try {
+        const candidates = await client.readContract({
+            address: contractAddress,
+            abi: abi,
+            functionName: 'getCandidates',
+        });
+        res.json(candidates);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: err.message });
+    }
 });
 
 app.use(express.json());
