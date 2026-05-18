@@ -2,7 +2,8 @@ CREATE TABLE IF NOT EXISTS voters (
     id INT AUTO_INCREMENT PRIMARY KEY,
     voter_id VARCHAR(255) UNIQUE NOT NULL,
     has_voted BOOLEAN DEFAULT FALSE, 
-    pass VARCHAR(255) DEFAULT ''
+    pass TEXT DEFAULT '',
+		wallet_address TEXT UNIQUE
 );
 
 INSERT INTO voters (voter_id) VALUES
@@ -15,6 +16,3 @@ INSERT INTO voters (voter_id) VALUES
     ('283916475820'),
     ('651047293816'),
     ('738264019453');
-
-INSERT INTO voters (voter_id, pass) VALUES
-    ('238377771970', 'aaaaaaaA8');

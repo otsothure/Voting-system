@@ -8,6 +8,7 @@ import { hardhat } from 'viem/chains';
 import VotingContract from '../artifacts/contracts/Voting.sol/Voting.json' with { type: 'json' };
 import contractInfo from '../deployed-address.json' with { type: 'json' };
 import { isAuthenticated } from './middleware/auth.js';
+import bcrypt from 'bcrypt'
 
 const { address: contractAddress } = contractInfo;
 const app = express();
@@ -79,7 +80,8 @@ app.post('/verify', async (req, res) => {
             return res.status(401).json({ error: 'Invalid Voter ID' });
         }
 
-        if (rows[0].pass !== password) {
+				const comp = bcrypt.compare(rows[0].pass, password);
+        if (!comp) {
             return res.status(401).json({ error: 'Incorrect password.' });
         }
 
@@ -97,7 +99,7 @@ app.post('/verify', async (req, res) => {
 
 app.post('/check', async (req, res) => {
     try {
-        const { voter_id,  new_password } = req.body;
+        const { voter_id  } = req.body;
      
         const [rows] = await db.execute(
             'SELECT * FROM voters WHERE voter_id = ?', [voter_id]
@@ -124,9 +126,10 @@ app.post('/check', async (req, res) => {
 app.post('/set-password', async (req, res) => {
     try {
         const { voter_id, new_password } = req.body;
+				const hash = await bcrypt.hash(new_password)
 
         await db.execute(
-            'UPDATE voters SET pass = ? WHERE voter_id = ?', [new_password, voter_id]
+            'UPDATE voters SET pass = ? WHERE voter_id = ?', [hash, voter_id]
         );
 
         res.json({ success: true });
