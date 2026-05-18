@@ -33,6 +33,10 @@ contract Voting {
         emit Voted(msg.sender, candidateName);
     }
 
+		function getCandidates() public view returns (string[] memory) {
+			return candidates;
+		}
+
     function getVotes(string memory candidateName) public view returns (uint256) {
         return votes[candidateName];
     }
