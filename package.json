@@ -1,21 +1,25 @@
 {
-  "name": "hardhat-example",
-  "version": "1.0.0",
-  "devDependencies": {
-    "@nomicfoundation/hardhat-ignition": "^3.1.5",
-    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.5",
-    "@types/node": "^22.8.5",
-    "forge-std": "foundry-rs/forge-std#v1.9.4",
-    "hardhat": "^3.4.5",
-    "typescript": "~5.8.0"
-  },
-  "dependencies": {
-    "bcrypt": "^6.0.0",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "express-session": "^1.19.0",
-    "mysql2": "^3.22.3",
-    "viem": "^2.49.3"
-  },
-  "type": "module"
+	"name": "hardhat-example",
+	"version": "1.0.0",
+	"devDependencies": {
+		"@nomicfoundation/hardhat-ignition": "^3.1.5",
+		"@nomicfoundation/hardhat-toolbox-viem": "^5.0.5",
+		"@types/node": "^22.8.5",
+		"forge-std": "foundry-rs/forge-std#v1.9.4",
+		"hardhat": "^3.4.5",
+		"typescript": "~5.8.0"
+	},
+	"dependencies": {
+		"bcrypt": "^6.0.0",
+		"dotenv": "^17.4.2",
+		"express": "^5.2.1",
+		"express-session": "^1.19.0",
+		"mysql2": "^3.22.3",
+		"viem": "^2.49.3"
+	},
+	"type": "module",
+	"scripts": {
+		"hardhat:start": "npx hardhat node",
+		"contract:deploy": "npx hardhat run ./scripts/deploy.ts"
+	}
 }
