@@ -8,13 +8,10 @@ import { hardhat } from 'viem/chains';
 import VotingContract from '../artifacts/contracts/Voting.sol/Voting.json' with { type: 'json' };
 import contractInfo from '../deployed-address.json' with { type: 'json' };
 import { isAuthenticated } from './middleware/auth.js';
-import {dirname} from 'node:path';
-import { fileURLToPath } from 'url';
 
 const { address: contractAddress } = contractInfo;
 const app = express();
 const abi = VotingContract.abi;
-const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const client = createPublicClient({
 	chain: hardhat,
@@ -36,14 +33,14 @@ app.get('/app.html', (req, res) => {
     if (!req.session.user) {
         return res.redirect('/login.html');
     }
-    res.sendFile(path.join(__dirname, '../private/app.html'));
+    res.sendFile(path.join(import.meta.dirname, '../private/app.html'));
 });
 
 app.get('/js/app.js', (req, res) => {
     if (!req.session.user) {
         return res.redirect('/login.html');
     }
-    res.sendFile(path.join(__dirname, '../private/js/app.js'));
+    res.sendFile(path.join(import.meta.dirname, '../private/js/app.js'));
 });
 
 app.get('/api/candidates', isAuthenticated, async (_req, res) => {
@@ -61,7 +58,7 @@ app.get('/api/candidates', isAuthenticated, async (_req, res) => {
 });
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(path.join(import.meta.dirname, '../public')));
 
 const db = mysql.createPool({
     host: process.env.MYSQL_HOST,
