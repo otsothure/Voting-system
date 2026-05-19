@@ -15,6 +15,7 @@ contract Voting {
 
     address public owner;
     mapping(address => bool) public hasVoted;
+		mapping(address => bool) public isWhitelisted;
     Candidate[] public candidates;
 
     event Voted(address indexed voter, Candidate candidate);
@@ -31,6 +32,7 @@ contract Voting {
 
 		function vote(uint256 candidateIndex, bytes memory signature, address voterAddress) public {
 		  require(candidateIndex < candidates.length, "Not a valid candidate index.");
+			require(isWhitelisted[voterAddress], "Address is not whitelisted");
 			require(!hasVoted[voterAddress], "Already voted");
 
 			bytes32 messageHash = keccak256(abi.encodePacked(candidateIndex, voterAddress));
@@ -50,5 +52,10 @@ contract Voting {
 
 		function getCandidate(uint256 candidateIndex) public view returns (Candidate memory) {
 			return candidates[candidateIndex];
+		}
+
+		function whitelist(address voter) public {
+			require(msg.sender == owner, "Only owner can whitelist");
+			isWhitelisted[voter] = true; 
 		}
 }
