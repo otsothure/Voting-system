@@ -14,11 +14,8 @@ contract Voting {
 		}
 
     address public owner;
-    mapping(address => bool) public hasVoted;
-		mapping(address => bool) public isWhitelisted;
+    mapping(bytes32 => bool) public hasVoted;
     Candidate[] public candidates;
-
-    event Voted(address indexed voter, Candidate candidate);
 
     constructor(string[] memory _candidateNames) {
 			owner = msg.sender;
@@ -30,21 +27,29 @@ contract Voting {
 			}
     }
 
-		function vote(uint256 candidateIndex, bytes memory signature, address voterAddress) public {
-		  require(candidateIndex < candidates.length, "Not a valid candidate index.");
-			require(isWhitelisted[voterAddress], "Address is not whitelisted");
-			require(!hasVoted[voterAddress], "Already voted");
+    function vote(
+        uint256 candidateIndex,
+        bytes32 voterIdHash,
+        address ephemeralAddress,
+        bytes memory userSignature,
+        bytes memory backendTicketSignature
+    ) public {
+        require(!hasVoted[voterIdHash], "Already voted");
+        require(candidateIndex < candidates.length, "Invalid candidate");
 
-			bytes32 messageHash = keccak256(abi.encodePacked(candidateIndex, voterAddress));
-			bytes32 ethSignedMessageHash = MessageHashUtils.toEthSignedMessageHash(messageHash);
+        // 1. Verify the backend authorized this ephemeral address for this voter ID
+        bytes32 ticketHash = keccak256(abi.encodePacked(voterIdHash, ephemeralAddress));
+        bytes32 ethSignedTicketHash = MessageHashUtils.toEthSignedMessageHash(ticketHash);
+        require(ethSignedTicketHash.recover(backendTicketSignature) == owner, "Invalid backend ticket");
 
-			address signer = ethSignedMessageHash.recover(signature);
-			require(signer == voterAddress, "Invalid signature");
+        // 2. Verify the user signed the vote with the authorized ephemeral address
+        bytes32 voteHash = keccak256(abi.encodePacked(candidateIndex, voterIdHash));
+        bytes32 ethSignedVoteHash = MessageHashUtils.toEthSignedMessageHash(voteHash);
+        require(ethSignedVoteHash.recover(userSignature) == ephemeralAddress, "Invalid user signature");
 
-			hasVoted[voterAddress] = true;
-			candidates[candidateIndex].voteCount++;
-			emit Voted(voterAddress, candidates[candidateIndex]);
-		}
+        hasVoted[voterIdHash] = true;
+        candidates[candidateIndex].voteCount++;
+    }
 
 		function getCandidates() public view returns (Candidate[] memory) {
 			return candidates;
@@ -52,10 +57,5 @@ contract Voting {
 
 		function getCandidate(uint256 candidateIndex) public view returns (Candidate memory) {
 			return candidates[candidateIndex];
-		}
-
-		function whitelist(address voter) public {
-			require(msg.sender == owner, "Only owner can whitelist");
-			isWhitelisted[voter] = true; 
 		}
 }
