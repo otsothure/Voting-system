@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const candidateElement = document.createElement('div');
             candidateElement.className = 'list-group-item d-flex justify-content-between align-items-center';
             candidateElement.innerHTML = `
-                <span>${candidate}</span>
+                <span>${candidate.name}</span>
                 <button class="btn btn-success btn-sm">Vote</button>
             `;
             candidatesList.appendChild(candidateElement);

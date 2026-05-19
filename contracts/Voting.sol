@@ -2,50 +2,53 @@
 pragma solidity ^0.8.0;
 
 import "hardhat/console.sol";
+import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 
 contract Voting {
-    address public owner;
-    mapping(string => uint256) public votes;
-    mapping(address => bool) public hasVoted;
-    string[] public candidates;
+		using ECDSA for bytes32;
 
-    event Voted(address indexed voter, string candidate);
+		struct Candidate {
+			string name;
+			uint voteCount;
+		}
+
+    address public owner;
+    mapping(address => bool) public hasVoted;
+    Candidate[] public candidates;
+
+    event Voted(address indexed voter, Candidate candidate);
 
     constructor(string[] memory _candidateNames) {
-        owner = msg.sender;
-        candidates = _candidateNames;
+			owner = msg.sender;
+			for (uint256 i = 0; i < _candidateNames.length; i++) {
+				candidates.push(Candidate({
+					name: _candidateNames[i],
+					voteCount: 0
+				}));
+			}
     }
 
-    function vote(string memory candidateName) public {
-        require(!hasVoted[msg.sender], "You have already voted.");
-        
-        bool validCandidate = false;
-        for (uint i = 0; i < candidates.length; i++) {
-            if (keccak256(abi.encodePacked(candidates[i])) == keccak256(abi.encodePacked(candidateName))) {
-                validCandidate = true;
-                break;
-            }
-        }
-        require(validCandidate, "Not a valid candidate.");
+		function vote(uint256 candidateIndex, bytes memory signature, address voterAddress) public {
+		  require(candidateIndex < candidates.length, "Not a valid candidate index.");
+			require(!hasVoted[voterAddress], "Already voted");
 
-        hasVoted[msg.sender] = true;
-        votes[candidateName]++;
-        emit Voted(msg.sender, candidateName);
-    }
+			bytes32 messageHash = keccak256(abi.encodePacked(candidateIndex, voterAddress));
+			bytes32 ethSignedMessageHash = MessageHashUtils.toEthSignedMessageHash(messageHash);
 
-		function getCandidates() public view returns (string[] memory) {
+			address signer = ethSignedMessageHash.recover(signature);
+			require(signer == voterAddress, "Invalid signature");
+
+			hasVoted[voterAddress] = true;
+			candidates[candidateIndex].voteCount++;
+			emit Voted(voterAddress, candidates[candidateIndex]);
+		}
+
+		function getCandidates() public view returns (Candidate[] memory) {
 			return candidates;
 		}
 
-    function getVotes(string memory candidateName) public view returns (uint256) {
-        return votes[candidateName];
-    }
-
-    function getAllVotes() public view returns (string[] memory, uint256[] memory) {
-        uint256[] memory voteCounts = new uint256[](candidates.length);
-        for (uint i = 0; i < candidates.length; i++) {
-            voteCounts[i] = votes[candidates[i]];
-        }
-        return (candidates, voteCounts);
-    }
+		function getCandidate(uint256 candidateIndex) public view returns (Candidate memory) {
+			return candidates[candidateIndex];
+		}
 }

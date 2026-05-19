@@ -19,6 +19,13 @@ const client = createPublicClient({
 	transport: http(process.env.HARDHAT_RPC_URL)
 });
 
+const db = mysql.createPool({
+    host: process.env.MYSQL_HOST,
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
+});
+
 app.use(session({
     secret: process.env.SESSION,
     resave: false,
@@ -61,12 +68,6 @@ app.get('/api/candidates', isAuthenticated, async (_req, res) => {
 app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, '../public')));
 
-const db = mysql.createPool({
-    host: process.env.MYSQL_HOST,
-    user: process.env.MYSQL_USER,
-    password: process.env.MYSQL_PASSWORD,
-    database: process.env.MYSQL_DATABASE,
-});
 
 app.post('/verify', async (req, res) => {
     try {
