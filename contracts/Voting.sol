@@ -27,25 +27,10 @@ contract Voting {
 			}
     }
 
-    function vote(
-        uint256 candidateIndex,
-        bytes32 voterIdHash,
-        address ephemeralAddress,
-        bytes memory userSignature,
-        bytes memory backendTicketSignature
-    ) public {
+    function vote(uint256 candidateIndex, bytes32 voterIdHash) public {
+        require(msg.sender == owner, "Only the backend can cast votes");
         require(!hasVoted[voterIdHash], "Already voted");
         require(candidateIndex < candidates.length, "Invalid candidate");
-
-        // 1. Verify the backend authorized this ephemeral address for this voter ID
-        bytes32 ticketHash = keccak256(abi.encodePacked(voterIdHash, ephemeralAddress));
-        bytes32 ethSignedTicketHash = MessageHashUtils.toEthSignedMessageHash(ticketHash);
-        require(ethSignedTicketHash.recover(backendTicketSignature) == owner, "Invalid backend ticket");
-
-        // 2. Verify the user signed the vote with the authorized ephemeral address
-        bytes32 voteHash = keccak256(abi.encodePacked(candidateIndex, voterIdHash));
-        bytes32 ethSignedVoteHash = MessageHashUtils.toEthSignedMessageHash(voteHash);
-        require(ethSignedVoteHash.recover(userSignature) == ephemeralAddress, "Invalid user signature");
 
         hasVoted[voterIdHash] = true;
         candidates[candidateIndex].voteCount++;

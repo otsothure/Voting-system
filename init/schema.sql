@@ -2,8 +2,7 @@ CREATE TABLE IF NOT EXISTS voters (
     id INT AUTO_INCREMENT PRIMARY KEY,
     voter_id VARCHAR(255) UNIQUE NOT NULL,
     has_voted BOOLEAN DEFAULT FALSE, 
-    pass TEXT DEFAULT '',
-		wallet_address TEXT UNIQUE
+    pass TEXT
 );
 
 INSERT INTO voters (voter_id) VALUES

@@ -21,6 +21,7 @@
 	"type": "module",
 	"scripts": {
 		"hardhat:start": "npx hardhat node",
-		"contract:deploy": "npx hardhat run ./scripts/deploy.ts"
+		"contract:deploy": "npx hardhat run ./scripts/deploy.ts",
+		"dev": "node --watch server/index.js"
 	}
 }

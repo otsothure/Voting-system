@@ -1,0 +1,13 @@
+---
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: votesystem-app-dev
+    volumes: [.:/app, /app/node_modules]
+    ports: [8000:8000]
+    command: npm run dev
+    depends_on:
+      db:
+        condition: service_healthy
