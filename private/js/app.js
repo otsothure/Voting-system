@@ -1,29 +1,27 @@
 // Helper functions for showing messages
 function showError(msg) {
-    var box = document.getElementById('errorbox');
-    box.textContent = msg;
-    box.style.display = 'block';
-    document.getElementById('successbox').style.display = 'none';
+	var box = document.getElementById("errorbox");
+	box.textContent = msg;
+	box.style.display = "block";
+	document.getElementById("successbox").style.display = "none";
 }
 
 function showSuccess(msg) {
-    var box = document.getElementById('successbox');
-    box.textContent = msg;
-    box.style.display = 'block';
-    document.getElementById('errorbox').style.display = 'none';
+	var box = document.getElementById("successbox");
+	box.textContent = msg;
+	box.style.display = "block";
+	document.getElementById("errorbox").style.display = "none";
 }
 
 function clearMessages() {
-    document.getElementById('errorbox').style.display = 'none';
-    document.getElementById('successbox').style.display = 'none';
+	document.getElementById("errorbox").style.display = "none";
+	document.getElementById("successbox").style.display = "none";
 }
 
-
-document.getElementById('logout-btn').addEventListener('click', function () {
-    fetch('http://localhost/logout', { method: 'POST' })
-        .then(() => {
-            window.location.href = '/login.html';
-        });
+document.getElementById("logout-btn").addEventListener("click", function () {
+	fetch("http://localhost/logout", { method: "POST" }).then(() => {
+		window.location.href = "/login.html";
+	});
 });
 
 let voterData = {};
@@ -53,7 +51,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 			candidateElement.className =
 				"list-group-item d-flex justify-content-between align-items-center";
 			candidateElement.innerHTML = `
-                <span>${candidate.name}</span>
+                <span>Candidate name: ${candidate.name}</span>
+								<span>Vote count: ${candidate.voteCount}</span>
                 <button class="btn btn-success btn-sm btn-vote" data-index="${index}">Vote</button>
             `;
 			candidatesList.appendChild(candidateElement);
@@ -85,9 +84,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 //Logout button
-document.getElementById('logout-btn').addEventListener('click', function () {
-    clearMessages();
-    sessionStorage.removeItem('voter_id');
-    document.getElementById('login-section').style.display = 'block';
-    document.getElementById('logout-section').style.display = 'none'
-})
+document.getElementById("logout-btn").addEventListener("click", function () {
+	clearMessages();
+	sessionStorage.removeItem("voter_id");
+	document.getElementById("login-section").style.display = "block";
+	document.getElementById("logout-section").style.display = "none";
+});
